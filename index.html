@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Maquillaje</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS personalizado -->
+    <style>
+        body {
+            background: #f8f0f5;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #d63384;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer {
+            background: #212529;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-custom {
+            background-color: #d63384;
+            color: white;
+        }
+
+        .btn-custom:hover {
+            background-color: #b02a6f;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<header>
+    <h1>Tienda de Maquillaje</h1>
+    <p>Registro de Clientes</p>
+</header>
+
+<!-- CONTENIDO -->
+<div class="container mt-5 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+
+            <div class="form-container">
+
+                <form class="needs-validation" novalidate>
+
+                    <!-- NOMBRE -->
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        <input type="text" class="form-control" required pattern="[A-Za-z ]+">
+                        <div class="invalid-feedback">
+                            Ingrese un nombre válido.
+                        </div>
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        <label class="form-label">Correo</label>
+                        <input type="email" class="form-control" required>
+                        <div class="invalid-feedback">
+                            Ingrese un correo válido.
+                        </div>
+                    </div>
+
+                    <!-- MENSAJE -->
+                    <div class="mb-3">
+                        <label class="form-label">Mensaje</label>
+                        <textarea class="form-control" rows="3" required></textarea>
+                        <div class="invalid-feedback">
+                            Este campo es obligatorio.
+                        </div>
+                    </div>
+
+                    <!-- SELECT -->
+                    <div class="mb-3">
+                        <label class="form-label">Producto favorito</label>
+                        <select class="form-select" required>
+                            <option value="">Seleccione...</option>
+                            <option>Labiales</option>
+                            <option>Base</option>
+                            <option>Sombras</option>
+                        </select>
+                        <div class="invalid-feedback">
+                            Seleccione una opción.
+                        </div>
+                    </div>
+
+                    <!-- CHECKBOX -->
+                    <div class="mb-3">
+                        <label>Intereses:</label><br>
+                        <input type="checkbox"> Ofertas
+                        <input type="checkbox"> Nuevos productos
+                    </div>
+
+                    <!-- RADIO -->
+                    <div class="mb-3">
+                        <label>Género:</label><br>
+                        <input type="radio" name="genero" required> Mujer
+                        <input type="radio" name="genero"> Hombre
+                    </div>
+
+                    <!-- BOTÓN -->
+                    <button class="btn btn-custom w-100" type="submit">
+                        Enviar
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PIE -->
+<footer>
+    <p>© 2026 Tienda de Maquillaje</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- VALIDACIÓN -->
+<script>
+(() => {
+    'use strict'
+    const forms = document.querySelectorAll('.needs-validation')
+
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault()
+                event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+        }, false)
+    })
+})();
+</script>
+
+</body>
+</html>
